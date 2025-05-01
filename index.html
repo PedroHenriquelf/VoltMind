@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltMind - Calculadora Elétrica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      text-align: center;
+      color: #007bff;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VoltMind</h1>
+    <label for="tensao">Tensão (V):</label>
+    <input type="number" id="tensao" placeholder="Ex: 220">
+
+    <label for="corrente">Corrente (A):</label>
+    <input type="number" id="corrente" placeholder="Ex: 5">
+
+    <label for="potencia">Potência (W):</label>
+    <input type="number" id="potencia" placeholder="Ex: 1100">
+
+    <label for="resistencia">Resistência (Ω):</label>
+    <input type="number" id="resistencia" placeholder="Ex: 44">
+
+    <button onclick="calcular()">Calcular</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const V = parseFloat(document.getElementById('tensao').value);
+      const I = parseFloat(document.getElementById('corrente').value);
+      const P = parseFloat(document.getElementById('potencia').value);
+      const R = parseFloat(document.getElementById('resistencia').value);
+      let result = '';
+
+      if (!isNaN(V) && !isNaN(I)) {
+        result += `Potência: ${(V * I).toFixed(2)} W\n`;
+        result += `Resistência: ${(V / I).toFixed(2)} Ω`;
+      } else if (!isNaN(P) && !isNaN(I)) {
+        result += `Tensão: ${(P / I).toFixed(2)} V\n`;
+        result += `Resistência: ${(P / (I * I)).toFixed(2)} Ω`;
+      } else if (!isNaN(P) && !isNaN(V)) {
+        result += `Corrente: ${(P / V).toFixed(2)} A\n`;
+        result += `Resistência: ${((V * V) / P).toFixed(2)} Ω`;
+      } else if (!isNaN(V) && !isNaN(R)) {
+        result += `Corrente: ${(V / R).toFixed(2)} A\n`;
+        result += `Potência: ${(V * V / R).toFixed(2)} W`;
+      } else if (!isNaN(I) && !isNaN(R)) {
+        result += `Tensão: ${(I * R).toFixed(2)} V\n`;
+        result += `Potência: ${(I * I * R).toFixed(2)} W`;
+      } else if (!isNaN(P) && !isNaN(R)) {
+        result += `Corrente: ${Math.sqrt(P / R).toFixed(2)} A\n`;
+        result += `Tensão: ${(Math.sqrt(P * R)).toFixed(2)} V`;
+      } else {
+        result = 'Informe pelo menos duas variáveis para calcular as outras.';
+      }
+
+      document.getElementById('resultado').innerText = result;
+    }
+  </script>
+</body>
+</html>
