@@ -1,113 +1,633 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VoltMind - Calculadora Elétrica</title>
+  <title>VoltMind | Soluções Inteligentes para Eletricistas</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .container {
-      background: white;
-      padding: 2rem;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 400px;
-    }
-    h1 {
-      text-align: center;
-      color: #007bff;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-    }
-    input {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-    button {
-      width: 100%;
-      padding: 10px;
-      margin-top: 20px;
-      background-color: #007bff;
-      color: white;
-      border: none;
-      border-radius: 5px;
+    :root {
+      --primary: #0f6df0;
+      --primary-dark: #0b4fb1;
+      --secondary: #0f172a;
+      --background: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --text-light: #64748b;
+      --accent: #22c55e;
       font-size: 16px;
-      cursor: pointer;
     }
-    .resultado {
-      margin-top: 20px;
-      font-weight: bold;
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .menu {
+      display: flex;
+      gap: 1.5rem;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .menu a:hover, .menu a:focus {
+      color: var(--primary);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+    }
+
+    .hero p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(15, 109, 240, 0.95), rgba(36, 51, 87, 0.98));
+      color: white;
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px -25px rgba(15, 109, 240, 0.6);
+    }
+
+    .hero-card h2 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hero-card li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-card span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      font-weight: 600;
+    }
+
+    section {
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
       text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .section-title p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--text-light);
+    }
+
+    .calculator {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px -28px rgba(15, 23, 42, 0.25);
+    }
+
+    form {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, select {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(100, 116, 139, 0.2);
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #f8fafc;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 109, 240, 0.15);
+      background: #fff;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      background: var(--primary);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover, button:focus {
+      background: var(--primary-dark);
+      box-shadow: 0 20px 35px -25px rgba(15, 109, 240, 0.65);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .results {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .result-item {
+      border-radius: 16px;
+      border: 1px solid rgba(15, 109, 240, 0.12);
+      padding: 1.25rem;
+      background: rgba(15, 109, 240, 0.05);
+    }
+
+    .result-item h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-dark);
+    }
+
+    .result-item p {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .references {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .reference-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 18px 35px -30px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .reference-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .reference-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--text-light);
+    }
+
+    .info-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .info-grid img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 18px 45px -30px rgba(15, 23, 42, 0.4);
+    }
+
+    .info-text h3 {
+      font-size: 2rem;
+      margin-top: 0;
+      color: var(--secondary);
+    }
+
+    .info-text p {
+      color: var(--text-light);
+    }
+
+    .contact {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .contact form {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .contact textarea {
+      grid-column: 1 / -1;
+      min-height: 140px;
+      resize: vertical;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(100, 116, 139, 0.2);
+      font-size: 1rem;
+      background: #f8fafc;
+    }
+
+    footer {
+      background: var(--secondary);
+      color: #e2e8f0;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+      }
+
+      .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero {
+        padding-top: 5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>VoltMind</h1>
-    <label for="tensao">Tensão (V):</label>
-    <input type="number" id="tensao" placeholder="Ex: 220">
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top">VoltMind</a>
+      <div class="menu">
+        <a href="#calculos">Cálculos</a>
+        <a href="#normas">Normas</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
 
-    <label for="corrente">Corrente (A):</label>
-    <input type="number" id="corrente" placeholder="Ex: 5">
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Ferramentas profissionais para eletricistas e instaladores</h1>
+        <p>Automatize cálculos de dimensionamento, consulte normas brasileiras e ofereça soluções seguras aos seus clientes com uma plataforma moderna e intuitiva.</p>
+      </div>
+      <div class="hero-card">
+        <h2>Por que escolher o VoltMind?</h2>
+        <ul>
+          <li><span>1</span> Cálculos rápidos e confiáveis</li>
+          <li><span>2</span> Recomendações conforme ABNT</li>
+          <li><span>3</span> Interface responsiva e acessível</li>
+        </ul>
+      </div>
+    </section>
 
-    <label for="potencia">Potência (W):</label>
-    <input type="number" id="potencia" placeholder="Ex: 1100">
+    <section id="calculos">
+      <div class="section-title">
+        <h2>Calculadora Elétrica</h2>
+        <p>Preencha os dados do circuito e receba automaticamente os valores dimensionados de corrente, queda de tensão, bitola e disjuntor recomendados.</p>
+      </div>
 
-    <label for="resistencia">Resistência (Ω):</label>
-    <input type="number" id="resistencia" placeholder="Ex: 44">
+      <div class="calculator">
+        <div class="card">
+          <form id="calc-form">
+            <div class="input-group">
+              <label for="potencia">Potência (W)</label>
+              <input type="number" id="potencia" min="0" placeholder="Ex: 2200" inputmode="decimal">
+            </div>
 
-    <button onclick="calcular()">Calcular</button>
-    <div class="resultado" id="resultado"></div>
-  </div>
+            <div class="input-group">
+              <label for="tensao">Tensão (V)</label>
+              <input type="number" id="tensao" min="0" placeholder="Ex: 220" inputmode="decimal">
+            </div>
+
+            <div class="input-group">
+              <label for="corrente">Corrente (A)</label>
+              <input type="number" id="corrente" min="0" placeholder="Opcional" inputmode="decimal">
+            </div>
+
+            <div class="input-group">
+              <label for="distancia">Distância do circuito (m)</label>
+              <input type="number" id="distancia" min="0" placeholder="Ex: 20" inputmode="decimal">
+            </div>
+
+            <div class="input-group">
+              <label for="instalacao">Tipo de instalação</label>
+              <select id="instalacao">
+                <option value="embutida">Embutida (condutos fechados)</option>
+                <option value="aparente">Aparente (eletrocalhas/aberto)</option>
+              </select>
+            </div>
+
+            <button type="submit">Calcular</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="results" id="resultados">
+            <div class="result-item">
+              <h3>Corrente calculada</h3>
+              <p id="resultado-corrente">—</p>
+            </div>
+            <div class="result-item">
+              <h3>Bitola recomendada</h3>
+              <p id="resultado-bitola">—</p>
+            </div>
+            <div class="result-item">
+              <h3>Disjuntor ideal</h3>
+              <p id="resultado-disjuntor">—</p>
+            </div>
+            <div class="result-item">
+              <h3>Queda de tensão estimada</h3>
+              <p id="resultado-queda">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="normas">
+      <div class="section-title">
+        <h2>Referências Rápidas das Normas ABNT</h2>
+        <p>Principais diretrizes para instalações elétricas brasileiras. Consulte os tópicos essenciais e mantenha-se em conformidade com as exigências técnicas.</p>
+      </div>
+
+      <div class="references">
+        <article class="reference-card">
+          <h3>NBR 5410 — Instalações de baixa tensão</h3>
+          <ul>
+            <li>Aplica-se a tensões até 1000 V em CA.</li>
+            <li>Define critérios de dimensionamento, proteção e aterramento.</li>
+            <li>Exige dispositivos DR em áreas molhadas e circuitos específicos.</li>
+            <li>Estabelece divisão de circuitos e seção mínima dos condutores.</li>
+          </ul>
+        </article>
+
+        <article class="reference-card">
+          <h3>NBR 14039 — Instalações de média tensão</h3>
+          <ul>
+            <li>Abarca sistemas entre 1 kV e 36,2 kV.</li>
+            <li>Orienta sobre estudos de coordenação e seletividade.</li>
+            <li>Define requisitos para aterramento, blindagem e manobra.</li>
+            <li>Exige plano de manutenção e inspeção periódica.</li>
+          </ul>
+        </article>
+
+        <article class="reference-card">
+          <h3>NBR 5419 — Proteção contra descargas atmosféricas</h3>
+          <ul>
+            <li>Etapas de avaliação de risco e necessidade de SPDA.</li>
+            <li>Dimensiona subsistemas de captação, descida e aterramento.</li>
+            <li>Integração com DPS em quadros de distribuição.</li>
+            <li>Manutenção: inspeções visuais, completas e parciais.</li>
+          </ul>
+        </article>
+
+        <article class="reference-card">
+          <h3>NBR 5626 — Instalações hidráulicas prediais</h3>
+          <ul>
+            <li>Integração elétrica-hidráulica em shafts e prumadas.</li>
+            <li>Critérios de isolamento e proteção cruzada.</li>
+            <li>Exigência de materiais adequados a ambientes úmidos.</li>
+            <li>Organização de projetos complementares e manutenção.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="info-grid">
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80" alt="Eletricista trabalhando em um quadro elétrico" loading="lazy">
+        <div class="info-text">
+          <h3>Sobre o VoltMind</h3>
+          <p>O VoltMind foi projetado para eletricistas, engenheiros e profissionais que precisam dimensionar instalações com rapidez e confiabilidade. Nosso objetivo é reduzir o tempo gasto em cálculos repetitivos e consolidar as normas mais importantes em um único lugar.</p>
+          <p>Atualizamos constantemente os algoritmos para refletir as recomendações das normas ABNT, oferecendo uma experiência moderna, responsiva e amigável ao usuário.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="section-title">
+        <h2>Entre em contato</h2>
+        <p>Envie uma mensagem com sugestões, dúvidas ou propostas de parceria. Nossa equipe responde em até 24 horas úteis.</p>
+      </div>
+
+      <div class="contact">
+        <form>
+          <input type="text" name="nome" placeholder="Nome completo" required>
+          <input type="email" name="email" placeholder="E-mail profissional" required>
+          <textarea name="mensagem" placeholder="Como podemos ajudar?" required></textarea>
+          <button type="submit">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> VoltMind. Soluções inteligentes em engenharia elétrica.</p>
+  </footer>
 
   <script>
-    function calcular() {
-      const V = parseFloat(document.getElementById('tensao').value);
-      const I = parseFloat(document.getElementById('corrente').value);
-      const P = parseFloat(document.getElementById('potencia').value);
-      const R = parseFloat(document.getElementById('resistencia').value);
-      let result = '';
+    const form = document.getElementById('calc-form');
+    const resultadoCorrente = document.getElementById('resultado-corrente');
+    const resultadoBitola = document.getElementById('resultado-bitola');
+    const resultadoDisjuntor = document.getElementById('resultado-disjuntor');
+    const resultadoQueda = document.getElementById('resultado-queda');
 
-      if (!isNaN(V) && !isNaN(I)) {
-        result += `Potência: ${(V * I).toFixed(2)} W\n`;
-        result += `Resistência: ${(V / I).toFixed(2)} Ω`;
-      } else if (!isNaN(P) && !isNaN(I)) {
-        result += `Tensão: ${(P / I).toFixed(2)} V\n`;
-        result += `Resistência: ${(P / (I * I)).toFixed(2)} Ω`;
-      } else if (!isNaN(P) && !isNaN(V)) {
-        result += `Corrente: ${(P / V).toFixed(2)} A\n`;
-        result += `Resistência: ${((V * V) / P).toFixed(2)} Ω`;
-      } else if (!isNaN(V) && !isNaN(R)) {
-        result += `Corrente: ${(V / R).toFixed(2)} A\n`;
-        result += `Potência: ${(V * V / R).toFixed(2)} W`;
-      } else if (!isNaN(I) && !isNaN(R)) {
-        result += `Tensão: ${(I * R).toFixed(2)} V\n`;
-        result += `Potência: ${(I * I * R).toFixed(2)} W`;
-      } else if (!isNaN(P) && !isNaN(R)) {
-        result += `Corrente: ${Math.sqrt(P / R).toFixed(2)} A\n`;
-        result += `Tensão: ${(Math.sqrt(P * R)).toFixed(2)} V`;
-      } else {
-        result = 'Informe pelo menos duas variáveis para calcular as outras.';
+    const bitolasPorInstalacao = {
+      embutida: [
+        { limite: 15, bitola: '1,5 mm²' },
+        { limite: 20, bitola: '2,5 mm²' },
+        { limite: 25, bitola: '4 mm²' },
+        { limite: 32, bitola: '6 mm²' },
+        { limite: 40, bitola: '10 mm²' },
+        { limite: 55, bitola: '16 mm²' },
+        { limite: Infinity, bitola: 'Acima de 16 mm² (consultar tabela detalhada)' }
+      ],
+      aparente: [
+        { limite: 20, bitola: '1,5 mm²' },
+        { limite: 25, bitola: '2,5 mm²' },
+        { limite: 32, bitola: '4 mm²' },
+        { limite: 40, bitola: '6 mm²' },
+        { limite: 55, bitola: '10 mm²' },
+        { limite: 70, bitola: '16 mm²' },
+        { limite: Infinity, bitola: 'Acima de 16 mm² (consultar tabela detalhada)' }
+      ]
+    };
+
+    const bitolaArea = {
+      '1,5 mm²': 1.5,
+      '2,5 mm²': 2.5,
+      '4 mm²': 4,
+      '6 mm²': 6,
+      '10 mm²': 10,
+      '16 mm²': 16
+    };
+
+    const disjuntores = [
+      { limite: 10, calibre: 'Disjuntor 10 A (curva C)' },
+      { limite: 16, calibre: 'Disjuntor 16 A (curva C)' },
+      { limite: 20, calibre: 'Disjuntor 20 A (curva C)' },
+      { limite: 25, calibre: 'Disjuntor 25 A (curva C)' },
+      { limite: 32, calibre: 'Disjuntor 32 A (curva C)' },
+      { limite: 40, calibre: 'Disjuntor 40 A (curva C)' },
+      { limite: 50, calibre: 'Disjuntor 50 A (curva C)' },
+      { limite: 63, calibre: 'Disjuntor 63 A (curva C)' },
+      { limite: Infinity, calibre: 'Consultar projeto para disjuntor acima de 63 A' }
+    ];
+
+    function formatNumber(value, decimals = 2) {
+      return Number(value).toFixed(decimals).replace('.', ',');
+    }
+
+    function obterBitola(corrente, tipo) {
+      const tabela = bitolasPorInstalacao[tipo];
+      return tabela.find(item => corrente <= item.limite)?.bitola || 'Consultar tabela';
+    }
+
+    function obterDisjuntor(corrente) {
+      return disjuntores.find(item => corrente <= item.limite)?.calibre || 'Consultar projeto específico';
+    }
+
+    function calcularQuedaTensao(corrente, distancia, tensao, bitola) {
+      if (!distancia || !tensao || !bitolaArea[bitola]) {
+        return 'Informe distância, tensão e calcule a bitola para estimativa.';
+      }
+      const resistividade = 0.0175; // ohm·mm²/m para cobre a 20°C
+      const comprimentoTotal = distancia * 2; // ida e volta
+      const area = bitolaArea[bitola];
+      const resistencia = (resistividade * comprimentoTotal) / area;
+      const queda = corrente * resistencia;
+      const percentual = (queda / tensao) * 100;
+      return `${formatNumber(queda, 2)} V (${formatNumber(percentual, 2)}%)`;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const potencia = parseFloat(document.getElementById('potencia').value);
+      const tensao = parseFloat(document.getElementById('tensao').value);
+      const correnteInformada = parseFloat(document.getElementById('corrente').value);
+      const distancia = parseFloat(document.getElementById('distancia').value);
+      const instalacao = document.getElementById('instalacao').value;
+
+      let correnteCalc = Number.isFinite(correnteInformada) ? correnteInformada : null;
+
+      if (!correnteCalc && Number.isFinite(potencia) && Number.isFinite(tensao) && tensao > 0) {
+        correnteCalc = potencia / tensao;
       }
 
-      document.getElementById('resultado').innerText = result;
-    }
+      if (!correnteCalc) {
+        resultadoCorrente.textContent = 'Informe ao menos potência e tensão, ou a corrente.';
+        resultadoBitola.textContent = '—';
+        resultadoDisjuntor.textContent = '—';
+        resultadoQueda.textContent = '—';
+        return;
+      }
+
+      const correnteFormatada = formatNumber(correnteCalc);
+      resultadoCorrente.textContent = `${correnteFormatada} A`;
+
+      const bitola = obterBitola(correnteCalc, instalacao);
+      resultadoBitola.textContent = bitola;
+
+      const disjuntor = obterDisjuntor(correnteCalc * 1.1); // margem de 10%
+      resultadoDisjuntor.textContent = disjuntor;
+
+      resultadoQueda.textContent = calcularQuedaTensao(correnteCalc, distancia, tensao, bitola);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
